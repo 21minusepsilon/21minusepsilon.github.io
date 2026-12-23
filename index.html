@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21 Minus Epsilon: what a Bitcoin model holds this week</title>
+<meta name="description" content="An educational Bitcoin model that combines the four-year cycle with the slow trend, and keeps a public log of every weekly signal. Not investment advice.">
+<meta property="og:title" content="21 Minus Epsilon">
+<meta property="og:description" content="What a Bitcoin model holds this week, with a public log of every signal. For education and entertainment only.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://21minusepsilon.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="21 Minus Epsilon">
+<meta name="twitter:description" content="What a Bitcoin model holds this week, with a public log of every signal. For education and entertainment only.">
+<meta name="twitter:image" content="https://21minusepsilon.github.io/og.png">
+<meta name="theme-color" content="#121040">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121040;--s1:#1a1858;--s2:#24216f;--line:#36338a;--ink:#ffffff;--mut:#b0b0dc;--dim:#8583c4;--btc:#f7931a;--buy:#22c55e;--sell:#ef4444;--warn:#f59e0b;--hold:#b0b0dc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:tabular-nums}
+a{color:inherit}
+.c-buy{color:var(--buy)}.c-sell{color:var(--sell)}.c-warn{color:var(--warn)}.c-hold{color:var(--hold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.nav{position:sticky;top:0;z-index:10;background:rgba(18,16,64,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Sora,sans-serif;font-weight:600;font-size:17px;text-decoration:none}
+.brand svg{width:34px;height:34px}
+.nav nav{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--mut)}
+.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:5px 12px;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.pill.on i{background:var(--buy);box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+@media(max-width:760px){.nav nav a{display:none}}
+</style>
+<header class="nav">
+  <div class="w">
+    <a class="brand" href="#top"><svg viewBox="0 0 800 800" aria-hidden="true"><path d="M702.2 307.6A316 316 0 1 1 492.4 97.8" fill="none" stroke="#fff" stroke-width="36"/><path d="M218.1 574H396.2V528.4H296.8V528.1L341.7 489.9C374.6 462.5 395.4 440.4 395.4 405.6C395.4 359.2 358.3 330 307.1 330C251.5 330 216.5 364.5 216.5 418.5H269.7C269.7 391.2 284.4 375.4 307.1 375.4C327.9 375.4 341.4 388.7 341.4 408.6C341.4 430.4 324.8 443.6 307.3 458.6L218.1 532.6ZM515.5 333.9H463.6L404.4 370.9V420.1L459.4 385.8H459.7V574H515.5Z" fill="#fff"/><path d="M566.2 314Q548.6 314 536.5 309.2Q524.4 304.4 518.1 294.8Q511.8 285.2 511.8 271.4Q511.8 252.1 518.3 240.4Q524.8 228.7 537.7 219.9Q550.7 211.2 569.9 200.7Q574.5 198.2 583.1 194.9Q591.7 191.5 601.7 188.6Q611.7 185.7 620.9 184.8Q622.6 184.8 624.1 188.6Q625.5 192.4 625.5 198.6Q625.5 209.1 620.3 216.8Q615.1 224.5 612.6 224.5Q600.9 224.5 591.3 221.8Q581.6 219.1 571.2 214.9Q563.2 220.8 556.1 228.9Q549 237.1 549 250.5Q549 260.9 558.2 265.5Q567.4 270.1 581.2 270.1Q595.4 270.1 604.2 267.4Q613 264.7 619.1 260.1Q625.1 255.5 631 250.9H638.9Q641 255.1 641.8 260.1Q642.7 265.1 642.7 268.9Q642.7 280.1 636.2 288.7Q629.7 297.3 618.6 302.9Q607.6 308.6 594 311.3Q580.4 314 566.2 314ZM577.5 202 557.8 212.4V204.9Q547.8 196.5 542.6 188.2Q537.3 179.8 537.3 168.9Q537.3 152.6 544.6 141.4Q552 130.1 563.9 123.2Q575.8 116.3 589.8 113.1Q603.8 110 617.6 110Q636 110 648.3 113.6Q660.6 117.1 668.2 120.5V130.5Q668.2 139.7 662.3 147.8Q656.5 156 643.9 156Q635.1 156 622.4 153.9Q609.6 151.8 597.5 151.8Q589.6 151.8 582.7 153.7Q575.8 155.6 571.8 160.2Q567.8 164.8 567.8 173.5Q567.8 181.5 571.2 188.8Q574.5 196.1 577.5 202Z" fill="#f7931a"/></svg>21 Minus Epsilon</a>
+    <nav><a href="#plan">Calculator</a><a href="#log">Log</a><a href="#chart">History</a><a href="#method">Method</a><a href="#record">Evidence</a><a href="#altseason">Altcoins</a><a href="#disclaimer">Disclaimer</a><span class="pill" id="live"><i></i><span id="live-t">Connecting…</span></span></nav>
+  </div>
+</header><style>
+.hero{padding:52px 0 44px;border-bottom:1px solid var(--line);background:radial-gradient(900px 420px at 12% -10%,rgba(247,147,26,.12),transparent 70%)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px;align-items:end}
+.eyebrow{font-size:14px;color:var(--mut);margin:0 0 12px}
+.big{font-family:Sora,sans-serif;font-size:clamp(72px,13vw,148px);font-weight:700;line-height:.9;letter-spacing:-.05em}
+.big small{white-space:nowrap;font-size:.3em;font-weight:600;letter-spacing:-.02em;margin-left:.2em;color:var(--mut)}
+.action{font-size:19px;color:#dcdcf5;max-width:48ch;margin:18px 0 0}
+.sl{margin-top:26px;max-width:560px;display:grid;gap:14px}
+.sl .r{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:15px}
+.sl .r b{font-family:Sora,sans-serif}
+.sl .t{grid-column:1/-1;height:10px;border-radius:5px;background:var(--s2);overflow:hidden}
+.sl .t i{display:block;height:100%;background:var(--btc)}
+.sl .r span{grid-column:1/-1;font-size:14px;color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--s2);cursor:pointer}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:focus-visible,select:focus-visible{outline:3px solid var(--btc);outline-offset:2px}
+.facts{border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--mut)}
+.facts b{color:var(--ink);font-weight:600;text-align:right}
+.facts .pr b{font-family:Sora,sans-serif;font-size:32px;letter-spacing:-.03em;line-height:1.1}
+.warnbar{background:rgba(245,158,11,.14);border-bottom:1px solid var(--warn);padding:12px 0;font-size:15px}
+.sec{padding:60px 0;border-bottom:1px solid var(--line)}
+.sec h2{font-size:clamp(27px,4vw,38px);font-weight:600}
+.sec .lead{color:var(--mut);font-size:17px;max-width:64ch;margin:12px 0 28px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.f label{display:block;font-size:14px;color:var(--mut);margin:0 0 6px}
+.f .inp{display:flex;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:0 14px;margin-bottom:16px}
+.f .inp:focus-within{border-color:var(--btc)}
+.f .inp span{color:var(--mut)}
+.f input{flex:1;font:600 20px Sora,sans-serif;color:var(--ink);background:transparent;border:0;padding:10px 8px;min-height:50px;outline:none;width:100%}
+select{font:600 16px Inter,sans-serif;color:var(--ink);background:var(--s1);border:1px solid var(--line);border-radius:10px;min-height:50px;padding:0 12px;width:100%}
+.res{font-family:Sora,sans-serif;font-size:clamp(30px,4.4vw,46px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.res-s{color:#d2d2f0;margin:10px 0 0}
+.fine{font-size:14px;color:var(--mut);max-width:78ch;margin:16px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mut);margin-bottom:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.chart{position:relative;min-height:300px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:8px}
+.chart svg{display:block;width:100%}.chart text{fill:var(--mut);font-size:12px;font-family:Inter,sans-serif}
+.chart .grid line{stroke:var(--line)}.chart .domain,.chart .tick line{stroke:var(--line)}
+.tip{position:absolute;pointer-events:none;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.5;white-space:nowrap}
+.tip[hidden]{display:none}
+.rules h3{font-size:20px;font-weight:600;margin:0 0 10px}
+.rules ul{margin:0;padding-left:18px;color:#d2d2f0}.rules li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:11px 10px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:500;font-size:13px}
+.scroll{overflow-x:auto}
+.foot{padding:36px 0 56px;font-size:14px;color:var(--mut)}
+@media(max-width:860px){.hero .grid,.two{grid-template-columns:minmax(0,1fr)}.hero{padding-top:34px}}
+.risk{background:var(--btc);color:#121040;font-size:15px;line-height:1.45;font-weight:500}
+.risk .w{padding-top:10px;padding-bottom:10px}.risk a{font-weight:600;text-underline-offset:3px}
+.note{border:1px solid var(--btc);border-radius:12px;padding:16px 18px;margin:0 0 26px;max-width:78ch;font-size:15px}
+.disc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px}.disc h3{font-size:18px;font-weight:600;margin:0 0 6px}.disc p{margin:0;color:#d2d2f0;font-size:15px}
+@media(max-width:860px){.disc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="risk" role="note"><div class="w"><b>For education and entertainment only. Not investment advice.</b> Bitcoin can go to zero and you can lose everything you put in. <a href="#disclaimer">Read the full disclaimer</a></div></div>
+<div class="warnbar" id="stale" hidden><div class="w" id="stale-t"></div></div>
+<main>
+<section class="hero" id="top"><div class="w grid">
+  <div>
+    <p class="eyebrow">Share the model holds in Bitcoin · <span id="wk">loading</span></p>
+    <div class="big num"><span id="tgt">…</span><small>in Bitcoin</small></div>
+    <p class="action" id="action">Loading market data.</p>
+    <div class="sl num">
+      <div class="r">Cycle half<b id="k-v">—</b><div class="t"><i id="k-b" style="width:0"></i></div><span id="k-t"></span></div>
+      <div class="r">Trend half<b id="g-v">—</b><div class="t"><i id="g-b" style="width:0"></i></div><span id="g-t"></span></div>
+    </div>
+    <div class="cta"><a class="btn p" href="#plan">Try the order calculator</a><button class="btn" type="button" id="share">Share on X</button></div>
+  </div>
+  <div class="facts num">
+    <div class="pr"><span>Bitcoin now<br><span id="src"></span></span><b id="price">—</b></div>
+    <div>From the cycle high<b id="dd">—</b></div>
+    <div>Price ÷ 200-week average<b id="mult">—</b></div>
+    <div>Slow averages below price<b id="mix">—</b></div>
+    <div>Next expected sell window<b id="sw">—</b></div>
+    <div>If the week closed right now<b id="nowt">—</b></div>
+  </div>
+</div></section>
+
+<section class="sec" id="plan"><div class="w">
+  <h2>Order calculator</h2>
+  <p class="lead">Type in a portfolio, real or made up, and see what the model's rules would do with it this week. Differences under 5 points are ignored, as in the tests.</p>
+  <div class="note"><b>This is a calculator, not a recommendation.</b> It applies one fixed formula to the numbers you type. It knows nothing about your income, debts, taxes, goals or tolerance for losses, and it cannot tell you whether Bitcoin suits you. Bitcoin can go to zero.</div>
+  <div class="two">
+    <div class="f"><label for="cash">Cash in the portfolio</label><div class="inp"><span>$</span><input id="cash" type="number" inputmode="decimal" min="0" step="any" placeholder="10000"></div>
+      <label for="btc">Bitcoin in the portfolio</label><div class="inp"><span>₿</span><input id="btc" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div></div>
+    <div><p class="eyebrow">What the model would do</p><div class="res num" id="res">—</div><p class="res-s" id="res-s">Enter an amount to see the order.</p><p class="fine">The amounts stay in this browser and are never sent anywhere. The result uses the last closed week, Sunday UTC, and leaves out taxes.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="log"><div class="w">
+  <h2>Public signal log</h2>
+  <p class="lead">One row per closed week, added automatically and never edited or deleted. It starts on December 20, 2026. Everything on this page before that date is a backtest, not a track record.</p>
+  <div class="scroll"><table class="num"><thead><tr><th>Week closed</th><th>Model held</th><th>Bitcoin at the close</th><th>Bitcoin the week after</th><th>Logged on</th></tr></thead><tbody id="lg"><tr><td colspan="5">Loading the log.</td></tr></tbody></table></div>
+  <p class="fine">If a rule changes or a row turns out to be wrong, a new row or note says so and the old one stays. The raw file is <a href="data/signals.csv">signals.csv</a>.</p>
+</div></section>
+
+<section class="sec" id="chart"><div class="w">
+  <h2>What it would have held</h2>
+  <p class="lead">Each cycle uses only the dates of earlier cycles, as anyone would have known them then.</p>
+  <div class="legend"><span><i style="background:var(--btc)"></i>Bitcoin price, log scale</span><span><i style="background:var(--hold)"></i>200-week average</span><span><i style="background:rgba(247,147,26,.45)"></i>Share held in Bitcoin</span></div>
+  <div class="chart" id="c1"></div>
+</div></section>
+
+<section class="sec" id="method"><div class="w">
+  <h2>Two halves that fail in different ways</h2>
+  <p class="lead">Three completed cycles are too few to trust the calendar alone. Half of the position follows it; the other half needs price to confirm.</p>
+  <div class="two rules">
+    <div><h3>Cycle half</h3><ul><li>Buys weekly around the expected low, more when Bitcoin is cheaper.</li><li>Sells weekly around the expected top, about 530 days after a halving.</li><li>Between the two, puts idle cash to work when price is above three of four slow averages.</li><li>Sells half early if price loses all four while still 1.5× its 200-week average. This has happened once, in 2014.</li></ul></div>
+    <div><h3>Trend half</h3><ul><li>Holds everything from the end of the buy window until the next sell window opens.</li><li>From then on it holds only as much as the trend allows: 25% for each of the 20, 30, 40 and 50-week averages below price.</li><li>Goes to 100% when price is under its 200-week average.</li><li>Re-enters gradually during the buy window in any case.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="sec" id="record"><div class="w">
+  <h2>Tested on cycles that break</h2>
+  <p class="lead">Final wealth divided by simply buying and holding. Above 1× beats holding. Trades filled on Monday at 0.2% cost.</p>
+  <div class="scroll"><table><thead><tr><th>Scenario</th><th>Cycle only (previous version)</th><th>Half cycle, half trend</th></tr></thead><tbody><tr><td>Real prices since 2017</td><td>3.4×</td><td class="c-buy">4.5×</td></tr><tr><td>Real prices since 2019</td><td>5.4×</td><td class="c-sell">3.7×</td></tr><tr><td>Worst of 48 start dates, starting in cash</td><td>0.20×</td><td class="c-buy">2.0×</td></tr><tr><td>Top arrives 180 days earlier than expected</td><td>14.7×</td><td class="c-sell">9.0×</td></tr><tr><td>Top arrives 180 days later than expected</td><td>1.8×</td><td class="c-buy">3.4×</td></tr><tr><td>Next bear market falls only 45%</td><td>0.61×</td><td class="c-buy">2.3×</td></tr><tr><td>Weak bull that never gets expensive, then −65%</td><td>0.98×</td><td class="c-buy">1.2×</td></tr><tr><td>No cycle at all (1,000 shuffled markets, median)</td><td>0.54×</td><td class="c-buy">1.1×</td></tr><tr><td>Cycles stretch to five years</td><td>0.04×</td><td class="c-buy">0.58×</td></tr><tr><td>Six years without a bear market</td><td>0.13×</td><td class="c-buy">0.58×</td></tr></tbody></table></div>
+  <p class="fine">Real-price results run to December 13, 2026, in the middle of a bear market, which flatters any system that sold in 2025. Measured at the October 2025 top, the start in 2019 gives 1.7× instead of 3.7×, and at the November 2021 top it trailed holding (0.63×). Two sales, in 2021 and 2025, produce about 90% of the advantage since 2017.</p>
+  <p class="fine">The new version gives up part of the gain if the four-year cycle keeps repeating exactly. In return it holds up far better if the cycle breaks, although it still trails holding when cycles stretch or no bear market comes. About 2,000 variants were tried on this same history, so expect much less: our rough judgement is 1.1× to 1.3× holding per cycle, with falls of 60% or more.</p>
+  <h2 style="margin-top:52px">Try your own start date</h2>
+  <p class="lead">A simulation: all in cash on that date, then following the model every week. Nobody made these trades with real money, and taxes are not included.</p>
+  <div class="two" style="margin-bottom:20px"><div class="f"><label for="amt">Starting amount</label><div class="inp" style="margin:0"><span>$</span><input id="amt" type="number" min="1" step="any" value="10000"></div></div><div class="f"><label for="st">Start date</label><select id="st"></select></div></div>
+  <div class="scroll"><table class="num"><thead><tr><th></th><th>Value now</th><th>Value at the Oct 2025 top</th><th>Worst fall</th></tr></thead><tbody id="sim"></tbody></table></div>
+  <div class="chart" id="c2" style="margin-top:16px"></div>
+</div></section>
+
+<section class="sec" id="altseason"><div class="w">
+  <h2>Altcoins: a small bet at most</h2>
+  <p class="lead">Measured with the largest 20 coins at each date, including those that later collapsed, altcoins show no reliable edge over Bitcoin.</p>
+  <div class="two"><div><p class="eyebrow">Signal · <span id="a-wk">—</span></p><div class="res" id="a-sig">…</div><p class="res-s" id="a-txt"></p></div>
+  <div class="facts num"><div>Bitcoin dominance<b id="a-d">—</b></div><div>20-week average<b id="a-ma">—</b></div><div>Bitcoin above its 20-week average<b id="a-up">—</b></div><div>Window<b id="a-w">—</b></div></div></div>
+  <div class="scroll" style="margin-top:28px"><table><thead><tr><th>Result in Bitcoin terms, after costs</th><th>2016–20</th><th>2020–24</th><th>2024–May 2026</th></tr></thead><tbody>
+  <tr><td>First version we published</td><td>6.86×</td><td>1.52×</td><td>1.15×</td></tr><tr><td>Same signal, honest universe</td><td>3.89×</td><td>1.38×</td><td>1.00×</td></tr><tr><td>With the Bitcoin trend filter</td><td>3.89×</td><td>1.90×</td><td>0.98×</td></tr></tbody></table></div>
+  <p class="fine">Most of the first column comes from one spell, March to July 2017. The altcoin part fell as much as 56% against Bitcoin, so the model caps it at 10% of the portfolio, taken from the Bitcoin share.</p>
+</div></section>
+<section class="sec" id="disclaimer"><div class="w">
+  <h2>Disclaimer</h2>
+  <p class="lead">Everything on this site is for education and entertainment only. If any part of it is unclear, assume the answer is: do not act on it.</p>
+  <div class="disc">
+    <div><h3>Not investment advice</h3><p>Nothing here is investment, financial, legal or tax advice, a personal recommendation, or an offer or invitation to buy or sell anything. That includes the calculator, whose output is the same formula for everyone.</p></div>
+    <div><h3>You can lose everything</h3><p>Bitcoin can go to zero, and so can any other cryptoasset. Prices can halve in weeks. Losses may not be covered by any deposit guarantee or investor compensation scheme. Never use money you cannot afford to lose, and never borrow to invest.</p></div>
+    <div><h3>The results are simulated</h3><p>Backtests use past prices and were designed with knowledge of them. Nobody earned these returns. About 2,000 variants were tried on the same history, which makes the past look better than the future is likely to be. Past performance does not predict future results.</p></div>
+    <div><h3>The model can fail</h3><p>Bitcoin has completed three or four cycles, depending on how you count, too few to prove anything. The model did not pass all of its own acceptance tests. In tests it fell 61% at its worst since 2017 and 76% since 2013. Future falls can be deeper.</p></div>
+    <div><h3>Who is behind this</h3><p>An independent hobby project, written with the help of AI and run by one person who is not a licensed adviser and is not authorised or supervised by any financial regulator.</p></div>
+    <div><h3>Conflict of interest</h3><p>The author holds Bitcoin and benefits if its price rises. This site carries no ads, affiliate links or paid promotion. If that changes, it will be stated here.</p></div>
+    <div><h3>Data and errors</h3><p>Prices and calculations come from third parties and may be late, incomplete or wrong. The site is provided as is, without any warranty. The model updates once a week, after the Sunday close (UTC), and can change or stop at any time.</p></div>
+    <div><h3>Your decision</h3><p>You are responsible for what you do with your money and for following the laws and taxes where you live. Before investing, do your own research and consider talking to an authorised adviser. To the extent the law allows, the author accepts no liability for losses.</p></div>
+  </div>
+</div></section>
+</main>
+<footer class="foot"><div class="w"><p style="color:#d2d2f0"><b>For education and entertainment only. Not investment advice. Bitcoin can go to zero.</b> <a href="#disclaimer">Full disclaimer</a></p>
+<p>Price: Binance, with Coinbase and CoinGecko as backup. History: Coin Metrics and CoinGecko. Block height: mempool.space.</p><p id="upd">—</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script><script src="cycle.js"></script><script src="robust.js"></script>
+<script>{
+const SITE='https://21minusepsilon.github.io/';
+const $=(id)=>document.getElementById(id);
+const nf=(d)=>new Intl.NumberFormat('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=(v)=>v==null||!isFinite(v)?'—':'$'+nf(v>=100?0:2).format(v);const pct=(v,d=0)=>nf(d).format(100*v)+'%';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fd=(s)=>{if(!s)return '—';const [y,m,d]=s.split('-');return `${MON[+m-1]} ${+d}, ${y}`};const fm=(s)=>{const [y,m]=s.split('-');return `${MON[+m-1]} ${y}`};
+const P=(s)=>new Date(s+'T00:00:00Z'),day=(n)=>ICC.toStr(n*864e5);
+const todayUTC=()=>new Date().toISOString().slice(0,10);
+async function getJSON(url,ms=12000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+async function getText(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.text()}
+async function dailyBinance(from){const out=[];let start=Date.parse(from+'T00:00:00Z');
+  for(let i=0;i<20;i++){let k;try{k=await getJSON(`https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&startTime=${start}&limit=1000`)}catch(e){k=await getJSON(`https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&startTime=${start}&limit=1000`)}
+    if(!Array.isArray(k))throw new Error('format');for(const c of k)out.push([new Date(c[0]).toISOString().slice(0,10),+c[4]]);if(k.length<1000)break;start=k[k.length-1][0]+864e5}return out}
+async function dailyCoinbase(from){const out=[];let s=Date.parse(from+'T00:00:00Z');const end=Date.now();
+  while(s<end){const e=Math.min(end,s+299*864e5);const k=await getJSON(`https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start=${new Date(s).toISOString()}&end=${new Date(e).toISOString()}`);
+    for(const c of k)out.push([new Date(c[0]*1000).toISOString().slice(0,10),+c[4]]);s=e+864e5}return out.sort((a,b)=>a[0]<b[0]?-1:1)}
+async function dailyCoinGecko(from){const days=Math.min(365,Math.ceil((Date.now()-Date.parse(from+'T00:00:00Z'))/864e5)+2);
+  const j=await getJSON(`https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=${days}&interval=daily`);
+  return j.prices.filter(p=>p[0]%864e5===0).map(p=>[new Date(p[0]-864e5).toISOString().slice(0,10),+p[1]])}
+async function spot(){const tries=[['Binance',async()=>+(await getJSON('https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT')).price],
+  ['Binance',async()=>+(await getJSON('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT')).price],
+  ['Coinbase',async()=>+(await getJSON('https://api.coinbase.com/v2/prices/BTC-USD/spot')).data.amount],
+  ['CoinGecko',async()=>+(await getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd')).bitcoin.usd]];
+  for(const [n,f] of tries){try{const p=await f();if(p>0)return [n,p]}catch(e){}}return null}
+async function halvings(){const H=[...ICC.KNOWN_HALVINGS];let tip=null;
+  for(const base of ['https://mempool.space/api','https://blockstream.info/api']){try{tip=+(await getText(base+'/blocks/tip/height'));if(tip>0){
+    for(let k=5;210000*k<=tip;k++){const hash=(await getText(`${base}/block-height/${210000*k}`)).trim();const b=await getJSON(`${base}/block/${hash}`);H.push(new Date(b.timestamp*1000).toISOString().slice(0,10))}break}}catch(e){tip=null}}
+  let next,height;if(tip){height=210000*(Math.floor(tip/210000)+1);next=new Date(Date.now()+(height-tip)*600*1000).toISOString().slice(0,10)}else{height=1050000;next='2028-04-15'}
+  H.push(next);H.push(ICC.addDays(next,1458));return {H,next,height,tip}}
+
+
+let hist,daily=[],dailySrc='',hv,live=null,R=null,Pth=null,L=null,lastReal='',loadedFor='';
+async function loadDaily(){const from=ICC.addDays(hist.end,1);loadedFor=todayUTC();
+  for(const [n,f] of [['Binance',dailyBinance],['Coinbase',dailyCoinbase],['CoinGecko',dailyCoinGecko]]){try{const d=await f(from);if(d.length||from>=todayUTC()){dailySrc=n;return d}}catch(e){}}dailySrc='';return []}
+// signal: closed days only, last closed Sunday. "If the week closed now" uses the live price.
+function recompute(){const t=todayUTC(),closed=daily.filter(([d])=>d<t);lastReal=closed.length?closed[closed.length-1][0]:hist.end;
+  R=ICC.compute(hist,closed,hv.H);Pth=Robust.path(R.weekly,hv.H);const c=Pth.filter(r=>r.label<=lastReal);L=c[c.length-1];
+  let nowT=null;if(live){const R2=ICC.compute(hist,[...closed,[t,live[1]]],hv.H),q=Robust.path(R2.weekly,hv.H);nowT=q[q.length-1].target}
+  render(nowT)}
+const stale=()=>Math.round((Date.parse(todayUTC())-Date.parse(lastReal))/864e5)>2;
+function render(nowT){
+  $('stale').hidden=!stale();$('stale-t').textContent=`Price data stop on ${fd(lastReal)}: the exchanges are not answering. The figures on this page may be out of date.`;
+  $('wk').textContent='week closed '+fd(L.label);$('tgt').textContent=pct(L.target);
+  const pr=Pth[Pth.indexOf(L)-1],d=L.target-pr.target;
+  $('action').textContent=Math.abs(d)<.005?'No change from last week.':`${d>0?'Up':'Down'} from ${pct(pr.target)} last week. The model only trades when it is more than 5 points away.`;
+  for(const [k,v] of [['k',L.k],['g',L.g]]){$(k+'-v').textContent=pct(v);$(k+'-b').style.width=pct(v)}
+  const WN={H:'Between windows: hold',S:'Sell window open',X:'After the sell window: waiting for the next buy window',B:'Buy window open'};
+  $('k-t').textContent=WN[L.season]+(L.season==='B'||L.season==='S'?`, ${L.left} weeks left.`:'.');
+  $('g-t').textContent=L.season==='H'?'Holding until the next sell window.':L.m<=1?'Full, because price is under its 200-week average.':`Price is above ${4*L.mix} of 4 slow averages.`;
+  const px=live?live[1]:R.lastDay.p,hi=Math.max(R.peakCycle,px);$('price').textContent=usd(px);$('src').textContent=live?'live, '+live[0]:'last close';
+  $('dd').textContent=nf(1).format(100*(px/hi-1))+'%';$('mult').textContent=nf(2).format(L.m)+'×';$('mix').textContent=4*L.mix+' of 4';
+  const s=Robust.windows(hv.H).find(w=>w.kind==='S'&&day(w.b)>=todayUTC());$('sw').textContent=s?fm(day(s.a))+' – '+fm(day(s.b)):'—';$('nowt').textContent=nowT==null?'—':pct(nowT);
+  $('upd').textContent='Updated '+new Date().toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})+(dailySrc?' · Daily closes: '+dailySrc:'');
+  plan();if(!drawn){drawn=true;chart1();starts();sim()}if(DOM)alts();logs();
+}
+let drawn=false;
+function plan(){if(!L)return;const c=Math.max(0,parseFloat($('cash').value)||0),b=Math.max(0,parseFloat($('btc').value)||0),px=live?live[1]:R.lastDay.p,o=Robust.order(L.target,c,b*px);
+  try{localStorage.setItem('bcs3',JSON.stringify([$('cash').value,$('btc').value]))}catch(e){}
+  if(!o){$('res').textContent=pct(L.target)+' in Bitcoin';$('res-s').textContent='Enter an amount to see the order.';return}
+  if(!o.act){$('res').textContent='No order';$('res-s').textContent=`The portfolio has ${pct(o.cur)} in Bitcoin and the model holds ${pct(L.target)}. That is within its 5-point margin.`;return}
+  const a=Math.abs(o.delta);$('res').textContent=(o.delta>0?'It would buy ':'It would sell ')+usd(a);
+  $('res-s').textContent=`≈ ${nf(5).format(a/px)} BTC at ${usd(px)}. That would move the portfolio from ${pct(o.cur)} to ${pct(L.target)} in Bitcoin.`+(a>.25*(c+b*px)?' The tests assume it is done in one order, which adds the risk of bad timing.':'')}
+$('cash').addEventListener('input',plan);$('btc').addEventListener('input',plan);
+try{const v=JSON.parse(localStorage.getItem('bcs3'));if(v){$('cash').value=v[0];$('btc').value=v[1]}}catch(e){}
+function frame(el,H,x,y,ty,fmt,m){const W=x.range()[1]+m.r,svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H).attr('role','img');
+  svg.append('g').attr('class','grid').selectAll('line').data(ty).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y).attr('y2',y);
+  svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ty).tickFormat(fmt)).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('.tick line').remove());
+  svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).ticks(Math.max(3,Math.floor(W/90))).tickFormat(d3.utcFormat('%Y')));return svg}
+const kf=v=>'$'+(v>=1000?d3.format('~s')(v):v),lt=(y)=>y.ticks(6).filter(v=>['1','2','5'].includes(String(v)[0]));
+function hover(el,svg,x,rows,text){const tip=document.createElement('div');tip.className='tip';tip.hidden=true;el.append(tip);const bis=d3.bisector(r=>r.t).center,W=x.range()[1];
+  svg.on('pointermove',e=>{const r=rows[bis(rows,x.invert(d3.pointer(e)[0]))];if(!r)return;tip.replaceChildren(...text(r).map((s,i)=>{const n=document.createElement(i?'div':'b');n.textContent=s;return n}));tip.hidden=false;const p=x(r.t)+8,w=tip.offsetWidth;tip.style.left=Math.max(0,p+14+w>W?p-w-14:p+14)+'px';tip.style.top='12px'}).on('pointerleave',()=>{tip.hidden=true})}
+function chart1(){const el=$('c1');el.replaceChildren();if(!window.d3)return;const ma=new Map(R.weekly.map(r=>[r.label,r.ma])),rows=Pth.filter(r=>r.label>='2014-01-01'&&r.label<=L.label).map(r=>({t:P(r.label),p:r.p,x:r.target,ma:ma.get(r.label)}));
+  const H=460,m={t:14,r:14,b:28,l:54},ah=90,x=d3.scaleUtc(d3.extent(rows,r=>r.t),[m.l,(el.clientWidth-16||700)-m.r]),y=d3.scaleLog([d3.min(rows,r=>Math.min(r.p,r.ma||1e9))*.85,d3.max(rows,r=>r.p)*1.15],[H-m.b-ah-18,m.t]);
+  const svg=frame(el,H,x,y,lt(y),kf,m).attr('aria-label','Bitcoin price since 2014 with the share the system would have held each week'),y2=d3.scaleLinear([0,1],[H-m.b,H-m.b-ah]);
+  svg.append('path').datum(rows).attr('d',d3.area().curve(d3.curveStepAfter).x(r=>x(r.t)).y0(y2(0)).y1(r=>y2(r.x))).style('fill','var(--btc)').style('opacity',.45);
+  svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y2).tickValues([0,.5,1]).tickFormat(v=>100*v+'%')).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('.tick line').remove());
+  svg.append('path').datum(rows.filter(r=>r.ma>0)).attr('d',d3.line().x(r=>x(r.t)).y(r=>y(r.ma))).style('fill','none').style('stroke','var(--hold)').style('stroke-dasharray','5 4');
+  svg.append('path').datum(rows).attr('d',d3.line().x(r=>x(r.t)).y(r=>y(r.p))).style('fill','none').style('stroke','var(--btc)').style('stroke-width',1.8);
+  hover(el,svg,x,rows,r=>['Week closed '+d3.utcFormat('%b %-d, %Y')(r.t),'Price '+usd(r.p),'Held '+pct(r.x)])}
+function run(from,amt,hold){const by=new Map(R.daily.map(r=>[r.d,r.p])),rows=Pth.filter(r=>r.label>=from&&by.has(ICC.addDays(r.label,1)));let c=amt,b=0;const o=[];
+  rows.forEach((r,i)=>{const px=by.get(ICC.addDays(r.label,1));if(hold){if(!i){b=c*.998/px;c=0}}else{const q=Robust.order(r.target,c,b*px);if(q.act){const a=q.delta;if(a>0){b+=a*.998/px;c-=a}else{b+=a/px;c-=a*.998}}}o.push({t:P(r.label),label:r.label,v:c+b*px})});return o}
+function starts(){for(let y=2013;y<=2026;y++)for(const q of ['01','04','07','10']){const d=`${y}-${q}-01`;if(d>ICC.addDays(L.label,-90))break;const o=document.createElement('option');o.value=d;o.textContent=fm(d);if(d==='2019-01-01')o.selected=true;$('st').append(o)}}
+function sim(){if(!R)return;const a=parseFloat($('amt').value);if(!(a>0))return;const f=$('st').value,S=[['Half cycle, half trend',run(f,a,false)],['Buy and hold',run(f,a,true)]];$('sim').replaceChildren();
+  for(const [n,o] of S){let hi=0,dd=0;for(const r of o){hi=Math.max(hi,r.v);dd=Math.min(dd,r.v/hi-1)}const top=o.find(r=>r.label==='2025-10-05'),tr=document.createElement('tr');for(const v of [n,usd(o[o.length-1].v),top?usd(top.v):'—',pct(dd)]){const t=document.createElement('td');t.textContent=v;tr.append(t)}$('sim').append(tr)}
+  const el=$('c2');el.replaceChildren();if(!window.d3)return;const rows=S[0][1].map((r,i)=>({t:r.t,a:r.v,b:S[1][1][i].v})),H=300,m={t:14,r:14,b:28,l:58},x=d3.scaleUtc(d3.extent(rows,r=>r.t),[m.l,(el.clientWidth-16||700)-m.r]),y=d3.scaleLog([d3.min(rows,r=>Math.min(r.a,r.b))*.85,d3.max(rows,r=>Math.max(r.a,r.b))*1.2],[H-m.b,m.t]);
+  const svg=frame(el,H,x,y,lt(y),kf,m).attr('aria-label','Value over time of the system in orange against buy and hold in grey');
+  for(const [k,c] of [['b','var(--hold)'],['a','var(--btc)']])svg.append('path').datum(rows).attr('d',d3.line().x(r=>x(r.t)).y(r=>y(r[k]))).style('fill','none').style('stroke',c).style('stroke-width',1.8);
+  hover(el,svg,x,rows,r=>[d3.utcFormat('%b %-d, %Y')(r.t),'System '+usd(r.a),'Hold '+usd(r.b)])}
+$('amt').addEventListener('input',sim);$('st').addEventListener('change',sim);
+let LOG=null;
+function logs(){if(!LOG||!LOG.length)return;const px=live?live[1]:null,T=$('lg');T.replaceChildren();LOG.forEach((r,i)=>{const nx=LOG[i+1],q=nx?nx.p:px,tr=document.createElement('tr');
+  for(const v of [fd(r.w),r.x+'%',usd(r.p),q?(q>=r.p?'+':'')+nf(1).format(100*(q/r.p-1))+'%'+(nx?'':' so far'):'—',fd(r.at)]){const t=document.createElement('td');t.textContent=v;tr.append(t)}T.prepend(tr)})}
+const csv=(t)=>t.trim().split('\n').slice(1).map(l=>{const c=l.split(',');return {w:c[0],at:c[1].slice(0,10),p:+c[2],x:+c[3]}});
+let DOM=null;
+function alts(){const S=ICC.altSeries(ICC.weeklyLast(DOM.start,DOM.D).filter(w=>w.label<=DOM.end),hv.H),A=S[S.length-1],up=L.p>L.sma[20],W=ICC.altWindows(hv.H),w=W.find(a=>a.end>=A.label),on=A.on&&up,old=Date.parse(todayUTC())-Date.parse(DOM.end)>10*864e5;
+  $('a-wk').textContent='week closed '+fd(A.label);$('a-sig').textContent=old?'Data out of date':on?'On, up to 10%':'Off';$('a-sig').className='res c-'+(on&&!old?'buy':'hold');
+  $('a-txt').textContent=old?`Dominance data stop on ${fd(DOM.end)}. The model treats the signal as off.`:!A.inWin?`Outside the window. The next one opens ${fd(w.start)}.`:!up?'Bitcoin is below its 20-week average, so altcoins are off.':A.on?'Dominance is falling and Bitcoin is rising. The model leaves altcoins when either changes.':'Dominance is above its 20-week average: Bitcoin leads.';
+  $('a-d').textContent=pct(A.D,1);$('a-ma').textContent=pct(A.ma,1);$('a-up').textContent=up?'Yes':'No';$('a-w').textContent=fm(w.start)+' – '+fm(w.end)}
+$('share').addEventListener('click',()=>{if(L)window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(`This week the 21 Minus Epsilon model holds ${pct(L.target)} in Bitcoin. Half cycle, half trend. Educational only, not investment advice.`)+'&url='+encodeURIComponent(SITE),'_blank','noopener')});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(R){chart1();sim()}},200)});
+async function tick(){if(loadedFor!==todayUTC()||stale())daily=await loadDaily();live=await spot();$('live').classList.toggle('on',!!live);$('live-t').textContent=live?'Live':'Offline';recompute()}
+(async()=>{try{hist=await getJSON('data/historic.json');lastReal=hist.end;hv=await halvings();await tick();setInterval(tick,60000);getText('data/signals.csv').then(t=>{LOG=csv(t);logs()}).catch(()=>{$('lg').textContent='The log could not be loaded.'});getJSON('data/dominance.json').then(d=>{DOM=d;alts()}).catch(()=>{$('a-sig').textContent='No data'})}
+catch(e){$('action').textContent='Could not load price data. Reload in a moment.';console.error(e)}})();
+}</script></body></html>
